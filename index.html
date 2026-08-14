@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <base target="_top">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PDF Forwarding Hub</title>
@@ -33,7 +32,6 @@
       min-height: 100vh;
     }
 
-    /* Ambient Background Siri Glow */
     .siri-ambient {
       position: fixed;
       top: -100px;
@@ -53,7 +51,6 @@
       100% { transform: translateX(-50%) scale(1.1) rotate(4deg); opacity: 0.9; }
     }
 
-    /* Expanded Container - Maximize Screen Space */
     .container {
       max-width: 1400px;
       margin: 0 auto;
@@ -62,7 +59,6 @@
       gap: 20px;
     }
 
-    /* Glass Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -76,38 +72,13 @@
       box-shadow: var(--shadow-sm);
     }
 
-    .header-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+    .header-title { display: flex; align-items: center; gap: 12px; }
+    .header-title h1 { font-size: 22px; font-weight: 600; letter-spacing: -0.4px; margin: 0; }
+    .status-dot { width: 8px; height: 8px; background: var(--success); border-radius: 50%; box-shadow: 0 0 10px var(--success); }
 
-    .header-title h1 {
-      font-size: 22px;
-      font-weight: 600;
-      letter-spacing: -0.4px;
-      margin: 0;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background: var(--success);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--success);
-    }
-
-    /* Grid Layout Optimized for Spatial Balance */
-    .grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 20px;
-      align-items: stretch;
-    }
-
+    .grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: stretch; }
     @media(max-width: 900px) { .grid { grid-template-columns: 1fr; } }
 
-    /* Glass Cards with Equal Height Fill */
     .card {
       background: var(--card-bg);
       backdrop-filter: blur(20px);
@@ -122,24 +93,9 @@
       justify-content: space-between;
     }
 
-    .card:hover {
-      box-shadow: var(--shadow-md);
-      border-color: rgba(0, 113, 227, 0.2);
-    }
+    .card:hover { box-shadow: var(--shadow-md); border-color: rgba(0, 113, 227, 0.2); }
+    .card-title { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); margin: 0 0 18px 0; display: flex; align-items: center; gap: 8px; }
 
-    .card-title {
-      font-size: 13px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--text-muted);
-      margin: 0 0 18px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* Dropzone with Glow */
     .drop-zone {
       position: relative;
       border: 2px dashed #d2d2d7;
@@ -151,25 +107,8 @@
       transition: var(--transition-spring);
     }
 
-    .drop-zone:hover, .drop-zone.dragover {
-      border-color: var(--accent);
-      background: rgba(0, 113, 227, 0.03);
-      transform: scale(1.005);
-    }
+    .drop-zone:hover, .drop-zone.dragover { border-color: var(--accent); background: rgba(0, 113, 227, 0.03); transform: scale(1.005); }
 
-    .drop-zone:hover::before {
-      content: '';
-      position: absolute;
-      inset: -2px;
-      border-radius: 16px;
-      background: var(--siri-glow);
-      z-index: -1;
-      filter: blur(8px);
-      opacity: 0.8;
-      transition: var(--transition-spring);
-    }
-
-    /* Dynamic File List Viewport */
     .file-list {
       margin-top: 16px;
       max-height: 360px;
@@ -196,17 +135,8 @@
       transition: var(--transition-spring);
     }
 
-    .file-item:hover {
-      transform: translateY(-1px);
-      box-shadow: var(--shadow-md);
-    }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-8px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    @keyframes slideDown {
-      from { opacity: 0; transform: translateY(-8px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    /* Trash / Delete Button */
     .delete-btn {
       background: transparent;
       border: none;
@@ -220,26 +150,10 @@
       transition: var(--transition-spring);
     }
 
-    .delete-btn:hover {
-      background: rgba(255, 59, 48, 0.12);
-      color: var(--danger);
-      transform: scale(1.1);
-    }
+    .delete-btn:hover { background: rgba(255, 59, 48, 0.12); color: var(--danger); transform: scale(1.1); }
 
-    .delete-btn:active {
-      transform: scale(0.92);
-    }
-
-    /* Form Fields */
     .form-group { margin-bottom: 18px; }
-    .form-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      letter-spacing: -0.1px;
-    }
+    .form-group label { display: block; font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; letter-spacing: -0.1px; }
 
     .form-control {
       width: 100%;
@@ -253,19 +167,9 @@
       transition: var(--transition-spring);
     }
 
-    .form-control:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15);
-      background: #ffffff;
-    }
+    .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.15); background: #ffffff; }
+    .form-control:disabled { background: #eef1f5; color: #8e8e93; cursor: not-allowed; }
 
-    .form-control:disabled {
-      background: #eef1f5;
-      color: #8e8e93;
-      cursor: not-allowed;
-    }
-
-    /* Buttons */
     .btn {
       position: relative;
       background: var(--accent);
@@ -284,118 +188,29 @@
     }
 
     .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
-    .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
 
-    .btn-secondary {
-      background: rgba(229, 229, 234, 0.6);
-      color: var(--text-main);
-    }
+    .btn-secondary { background: rgba(229, 229, 234, 0.6); color: var(--text-main); }
     .btn-secondary:hover { background: rgba(209, 209, 214, 0.8); }
 
-    .btn-siri {
-      width: 100%;
-      background: #1d1d1f;
-      color: white;
-      overflow: hidden;
-      padding: 14px 20px;
-    }
+    .btn-siri { width: 100%; background: #1d1d1f; color: white; overflow: hidden; padding: 14px 20px; }
 
-    .btn-siri::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: var(--siri-glow);
-      opacity: 0;
-      transition: var(--transition-spring);
-    }
-
-    .btn-siri:hover:not(:disabled)::before { opacity: 1; }
-
-    /* Wide Logs Table View */
-    .table-wrapper {
-      overflow-x: auto;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-      max-height: 380px;
-      overflow-y: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-      background: #ffffff;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--card-border);
-    }
-
-    th {
-      background: #f9f9fb;
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 12px;
-      position: sticky;
-      top: 0;
-      z-index: 2;
-    }
-
+    .table-wrapper { overflow-x: auto; border-radius: 12px; border: 1px solid var(--card-border); max-height: 380px; overflow-y: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #ffffff; }
+    th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--card-border); }
+    th { background: #f9f9fb; color: var(--text-muted); font-weight: 600; font-size: 12px; position: sticky; top: 0; z-index: 2; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: #f5f5f7; }
 
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 11px;
-      font-weight: 600;
-    }
+    .badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; }
     .badge-success { background: rgba(52, 199, 89, 0.12); color: var(--success); }
     .badge-failed { background: rgba(255, 59, 48, 0.12); color: var(--danger); }
 
-    /* Spinner */
-    .spinner {
-      width: 16px;
-      height: 16px;
-      border: 2px solid rgba(255,255,255,0.3);
-      border-top-color: white;
-      border-radius: 50%;
-      animation: spin 0.8s linear infinite;
-    }
+    .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Modal */
-    .modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.3);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      animation: fadeIn 0.3s ease;
-    }
-
-    .modal-content {
-      background: #ffffff;
-      border-radius: 20px;
-      padding: 28px;
-      width: 100%;
-      max-width: 440px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
-      border: 1px solid var(--card-border);
-      animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes scaleUp { from { transform: scale(0.95); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); align-items: center; justify-content: center; z-index: 100; }
+    .modal-content { background: #ffffff; border-radius: 20px; padding: 28px; width: 100%; max-width: 440px; box-shadow: 0 20px 40px rgba(0,0,0,0.15); border: 1px solid var(--card-border); }
   </style>
 </head>
 <body>
@@ -404,7 +219,6 @@
 
 <div class="container">
   
-  <!-- Glass Header -->
   <div class="header">
     <div class="header-title">
       <div class="status-dot"></div>
@@ -417,7 +231,6 @@
   </div>
 
   <div class="grid">
-    <!-- Panel 1: Upload & File Management -->
     <div class="card">
       <div>
         <div class="card-title">
@@ -438,7 +251,6 @@
       </div>
     </div>
 
-    <!-- Panel 2: Account Selector & Email Action -->
     <div class="card">
       <div>
         <div class="card-title">
@@ -473,7 +285,6 @@
     </div>
   </div>
 
-  <!-- Panel 3: Expanded Dispatch Audit Logs -->
   <div class="card">
     <div class="card-title">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
@@ -500,10 +311,9 @@
 
 </div>
 
-<!-- Modal -->
 <div id="accountModal" class="modal">
   <div class="modal-content">
-    <h3 style="margin:0 0 16px 0; font-size:18px; letter-spacing:-0.3px;">Add Account to Database</h3>
+    <h3 style="margin:0 0 16px 0; font-size:18px;">Add Account to Database</h3>
     <div class="form-group">
       <label>ACCOUNT NAME</label>
       <input type="text" id="newAccountName" class="form-control" placeholder="e.g. Seven Brothers Utah">
@@ -520,6 +330,9 @@
 </div>
 
 <script>
+  // ⚠️ PASTE YOUR GOOGLE APPS SCRIPT WEB APP URL HERE:
+  const API_URL = 'PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE';
+
   let rawFiles = [];
   let accountsData = {};
 
@@ -538,15 +351,12 @@
       dz.addEventListener(eventName, (e) => { e.preventDefault(); dz.classList.remove('dragover'); }, false);
     });
     dz.addEventListener('drop', (e) => {
-      const dt = e.dataTransfer;
-      const files = Array.from(dt.files);
-      processFiles(files);
+      processFiles(Array.from(e.dataTransfer.files));
     });
   }
 
   function handleFileSelect(e) {
-    const files = Array.from(e.target.files);
-    processFiles(files);
+    processFiles(Array.from(e.target.files));
   }
 
   function processFiles(files) {
@@ -577,10 +387,7 @@
           <span style="color: var(--text-muted); font-size: 11px;">(${(file.size/1024).toFixed(1)} KB)</span>
         </div>
         <button class="delete-btn" onclick="removeFile(${index})" title="Remove file">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="3 6 5 6 21 6"></polyline>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-          </svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
         </button>
       `;
       container.appendChild(div);
@@ -594,17 +401,22 @@
   }
 
   function loadAccounts() {
-    google.script.run.withSuccessHandler(accounts => {
-      accountsData = accounts;
-      const select = document.getElementById('accountSelect');
-      select.innerHTML = '<option value="">-- Select Account --</option>';
-      for (let key in accounts) {
-        let opt = document.createElement('option');
-        opt.value = key;
-        opt.textContent = accounts[key].name;
-        select.appendChild(opt);
-      }
-    }).getAccounts();
+    fetch(`${API_URL}?action=getAccounts`)
+      .then(res => res.json())
+      .then(accounts => {
+        accountsData = accounts;
+        const select = document.getElementById('accountSelect');
+        select.innerHTML = '<option value="">-- Select Account --</option>';
+        for (let key in accounts) {
+          let opt = document.createElement('option');
+          opt.value = key;
+          opt.textContent = accounts[key].name;
+          select.appendChild(opt);
+        }
+      })
+      .catch(err => {
+        document.getElementById('accountSelect').innerHTML = '<option value="">Error loading accounts</option>';
+      });
   }
 
   function onAccountChange() {
@@ -651,51 +463,65 @@
     });
 
     Promise.all(readers).then(encodedFiles => {
-      google.script.run
-        .withSuccessHandler(response => {
-          if (response.success) {
-            statusMsg.style.color = "var(--success)";
-            statusMsg.textContent = response.message;
-            rawFiles = [];
-            renderFileList();
-            document.getElementById('emailSubject').value = '';
-          } else {
-            statusMsg.style.color = "var(--danger)";
-            statusMsg.textContent = "Error: " + response.message;
+      fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({
+          action: 'sendPdfEmail',
+          payload: {
+            accountId: accountId,
+            subject: subject,
+            files: encodedFiles
           }
-          btnText.textContent = "Send via Gmail";
-          sendBtn.disabled = false;
-          loadLogs();
         })
-        .sendPdfEmail({
-          accountId: accountId,
-          subject: subject,
-          files: encodedFiles
-        });
+      })
+      .then(res => res.json())
+      .then(response => {
+        if (response.success) {
+          statusMsg.style.color = "var(--success)";
+          statusMsg.textContent = response.message;
+          rawFiles = [];
+          renderFileList();
+          document.getElementById('emailSubject').value = '';
+        } else {
+          statusMsg.style.color = "var(--danger)";
+          statusMsg.textContent = "Error: " + response.message;
+        }
+        btnText.textContent = "Send via Gmail";
+        sendBtn.disabled = false;
+        loadLogs();
+      })
+      .catch(err => {
+        statusMsg.style.color = "var(--danger)";
+        statusMsg.textContent = "Network error: " + err.message;
+        btnText.textContent = "Send via Gmail";
+        sendBtn.disabled = false;
+      });
     });
   }
 
   function loadLogs() {
-    google.script.run.withSuccessHandler(logs => {
-      const tbody = document.getElementById('logsTableBody');
-      if (logs.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No dispatch history available.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = logs.map(log => `
-        <tr>
-          <td>${log.timestamp}</td>
-          <td><b>${log.accountName}</b></td>
-          <td><code>${log.recipient}</code></td>
-          <td>${log.subject}</td>
-          <td>
-            <span class="badge ${log.status === 'SENT' ? 'badge-success' : 'badge-failed'}">
-              ${log.status}
-            </span>
-          </td>
-        </tr>
-      `).join('');
-    }).getLogs();
+    fetch(`${API_URL}?action=getLogs`)
+      .then(res => res.json())
+      .then(logs => {
+        const tbody = document.getElementById('logsTableBody');
+        if (!logs || logs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">No dispatch history available.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = logs.map(log => `
+          <tr>
+            <td>${log.timestamp}</td>
+            <td><b>${log.accountName}</b></td>
+            <td><code>${log.recipient}</code></td>
+            <td>${log.subject}</td>
+            <td>
+              <span class="badge ${log.status === 'SENT' ? 'badge-success' : 'badge-failed'}">
+                ${log.status}
+              </span>
+            </td>
+          </tr>
+        `).join('');
+      });
   }
 
   function openModal() { document.getElementById('accountModal').style.display = 'flex'; }
@@ -710,7 +536,12 @@
       return;
     }
 
-    google.script.run.withSuccessHandler(res => {
+    fetch(API_URL, {
+      method: 'POST',
+      body: JSON.stringify({ action: 'createAccount', name: name, email: email })
+    })
+    .then(res => res.json())
+    .then(res => {
       if (res.success) {
         alert(res.message);
         document.getElementById('newAccountName').value = '';
@@ -720,7 +551,7 @@
       } else {
         alert('Error: ' + res.message);
       }
-    }).createAccount(name, email);
+    });
   }
 </script>
 </body>
